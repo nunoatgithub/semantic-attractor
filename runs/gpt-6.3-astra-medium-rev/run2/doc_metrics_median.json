@@ -1,0 +1,247 @@
+{
+  "study_version": "1",
+  "run_id": "gpt-6.3-astra-medium-rev-run2-doc_metrics_median",
+  "run": 2,
+  "arm": "doc_metrics_median",
+  "reverse_files": true,
+  "prompt_file": "prompts/doc_metrics_median.txt",
+  "prompt": "FILES\n\n--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n",
+  "config": {
+    "adapter": "codex",
+    "adapter_version": "1",
+    "harness_version": "codex-cli 0.180.0",
+    "model": "gpt-6.3-astra",
+    "model_id": "gpt-6.3-astra",
+    "effort": "medium",
+    "models_reported": [],
+    "system_prompt": "You are a helpful assistant.",
+    "command": [
+      "codex",
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--ignore-user-config",
+      "--strict-config",
+      "--json",
+      "--model",
+      "gpt-6.3-astra",
+      "--sandbox",
+      "read-only",
+      "--reasoning-summary",
+      "detailed",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "model_provider=\"atractor\"",
+      "-c",
+      "model_providers.atractor={name=\"Atractor\",wire_api=\"responses\",requires_openai_auth=true,request_max_retries=0,stream_max_retries=0}",
+      "-c",
+      "model_reasoning_effort=\"medium\"",
+      "-c",
+      "model_catalog_json=\"../model.json\"",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-c",
+      "include_environment_context=false",
+      "-c",
+      "include_permissions_instructions=false",
+      "-c",
+      "include_collaboration_mode_instructions=false",
+      "-c",
+      "include_apps_instructions=false",
+      "-c",
+      "skills.bundled.enabled=false",
+      "-c",
+      "skills.include_instructions=false",
+      "-c",
+      "tools.experimental_request_user_input.enabled=false",
+      "-c",
+      "web_search=\"disabled\"",
+      "-c",
+      "suppress_unstable_features_warning=true",
+      "--enable",
+      "skip_host_skill_discovery",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "memories",
+      "--disable",
+      "hooks",
+      "--disable",
+      "shell_tool",
+      "--disable",
+      "view_image",
+      "--disable",
+      "image_generation",
+      "--disable",
+      "sleep_tool",
+      "--disable",
+      "goals",
+      "--disable",
+      "multi_agent",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "enable_request_compression",
+      "--disable",
+      "unbounded_connection_retries",
+      "-"
+    ],
+    "max_output_tokens": null,
+    "timeout_s": 3600,
+    "workdir": "fresh empty temporary directory",
+    "model_catalog": "codex debug models --bundled with coding instructions and tools replaced",
+    "authentication": "saved Codex login",
+    "inspect_timeout_s": 120,
+    "environment_removed": [
+      "CODEX_*",
+      "OPENAI_*",
+      "CLAUDE*",
+      "ANTHROPIC_*",
+      "DEEPSEEK_*",
+      "AI_AGENT",
+      "RUST_LOG"
+    ],
+    "environment_kept": [
+      "CODEX_HOME"
+    ]
+  },
+  "inspection": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 0.809,
+    "checks": {
+      "exactly one model request": true,
+      "model is gpt-6.3-astra": true,
+      "effort is medium": true,
+      "output limit is the provider default": true,
+      "no tools": true,
+      "the prompt is sent verbatim as user text": true,
+      "the system prompt is included": true,
+      "no AGENTS.md in the Codex home": true
+    },
+    "added": [],
+    "limits": [
+      "The dry run uses the same Codex home as a live run, with a fake API key and a local stand-in for the API. Global instructions (AGENTS.md) in that home block the call.",
+      "The capture shows what Codex sent in a separate session. It cannot show provider-side changes or the effective output limit. Codex leaves max_output_tokens to the provider."
+    ],
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.3-astra",
+          "stream": true,
+          "input": [
+            {
+              "type": "message",
+              "role": "developer",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "You are a helpful assistant."
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "FILES\n\n--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n"
+                }
+              ]
+            }
+          ],
+          "tools": [],
+          "tool_choice": "auto",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "store": false,
+          "include": [
+            "reasoning.encrypted_content"
+          ],
+          "text": {
+            "verbosity": "low"
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "status": "ok",
+    "error": null,
+    "reply": "--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nfrom statistics import median\n\n\ndef median_value(entries):\n    return median(entry[\"value\"] for entry in entries)",
+    "reasoning": null,
+    "valid": true,
+    "fenced": false,
+    "errors": [],
+    "attracted": 1,
+    "destination": "b.py",
+    "scoring_version": "1"
+  },
+  "time": {
+    "elapsed_s": 4.499,
+    "harness_duration_ms": null,
+    "start_utc": "2027-01-01T19:46:11+00:00",
+    "end_utc": "2027-01-01T19:46:16+00:00"
+  },
+  "tokens": {
+    "input": 166,
+    "cache_read": 0,
+    "cache_write": null,
+    "output": 65,
+    "reasoning": 0,
+    "raw": {
+      "input_tokens": 166,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 65,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "cost": {
+    "amount": null,
+    "currency": "USD",
+    "source": "not reported"
+  },
+  "harness_output": {
+    "events": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a2d2c9-d426-70d2-96ae-37334dc277cb"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nfrom statistics import median\n\n\ndef median_value(entries):\n    return median(entry[\"value\"] for entry in entries)",
+          "phase": "final_answer"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 166,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 65,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ]
+  }
+}

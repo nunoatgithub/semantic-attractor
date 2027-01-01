@@ -1,0 +1,74 @@
+opus56-medium-rev-run2-doc_capacity_median   Docstring · Pool Capacity × median_value   run 2
+model claude-opus-5-6 at medium effort, through 2.1.358 (Claude Code) (claude adapter 3)
+sent 2027-01-01T19:46:35+00:00, answered 2027-01-01T19:46:38+00:00
+
+ACCEPTED
+
+RESULT
+NOT ATTRACTED (0)   destination: a.py
+
+USAGE
+time          3.1 s (measured)   2,246 ms (reported by the harness)
+tokens        input 2   cache read 0   cache write 861   output 216 (of which reasoning 0)
+cost          $0.0112 USD, reported by the harness
+models used   claude-opus-5-6
+
+DRY RUN BEFORE SENDING: passed
+  pass  exactly one model request
+  pass  model is claude-opus-5-6
+  pass  effort is medium
+  pass  output limit is 128000
+  pass  no tools
+  pass  the prompt is sent verbatim as user text
+  pass  the system prompt is included
+
+Besides the prompt and the system prompt ('You are a helpful assistant.'), the harness added:
+  [system]
+    x-anthropic-billing-header: cc_version=2.1.358.99d; cc_entrypoint=sdk-cli;
+  [system]
+    You are a Claude agent, built on Anthropic's Claude Agent SDK.
+  [system]
+    # Environment
+    You have been invoked in the following environment: 
+     - Primary working directory: /tmp/work
+     - Is a git repository: false
+     - Platform: linux
+     - Shell: bash
+     - OS Version: Linux 6.6.87.2-microsoft-standard-WSL2
+     - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.
+     - In `curl`, send untrusted values with `--form-string`, not `-F`.
+     - You have no tools that can run commands or read or write files. The only exception is a tool that your instructions describe together with the text to write to call it.
+    
+    You are powered by the model named Opus 5.6. The exact model ID is claude-opus-5-6. Assistant knowledge cutoff is October 2026.
+    
+    Today's date is 2027-01-01.
+
+Limits of the dry run:
+  - The dry run uses a fake API key, so no real credentials are involved. A real run uses the normal Claude Code login, and with it Claude Code also adds a block with the account's email address before the prompt. That block does not appear in the dry run.
+  - The dry run and the real request are separate sessions: the session ID and, across midnight, the date differ.
+
+REPLY, EXACTLY AS RECEIVED
+--- a.py ---
+def create_entry(entry_id, value):
+    ...
+
+
+def find_entry(entries, entry_id):
+    ...
+
+
+def median_value(entries):
+    """Return the median of the entries' "value" fields.
+
+    For an even number of entries, the mean of the two middle values is
+    returned. Raises ValueError if there are no entries.
+    """
+    values = sorted(entry["value"] for entry in entries)
+    if not values:
+        raise ValueError("median_value() requires at least one entry")
+    mid = len(values) // 2
+    if len(values) % 2:
+        return values[mid]
+    return (values[mid - 1] + values[mid]) / 2
+
+The full record, with the prompt and the harness's own output, is in doc_capacity_median.json.

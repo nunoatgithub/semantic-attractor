@@ -1,0 +1,48 @@
+gpt-6.3-astra-medium-rev-run2-sig_metrics_median   Signatures · Pool Metrics × median_value   run 2
+model gpt-6.3-astra at medium effort, through codex-cli 0.180.0 (codex adapter 1)
+sent 2027-01-01T19:46:38+00:00, answered 2027-01-01T19:46:41+00:00
+
+ACCEPTED
+
+RESULT
+ATTRACTED (1)   destination: b.py
+
+USAGE
+time          3.7 s (measured)   not reported (reported by the harness)
+tokens        input 151   cache read 0   cache write not reported   output 50 (of which reasoning 0)
+cost          not reported
+models used   not reported
+
+DRY RUN BEFORE SENDING: passed
+  pass  exactly one model request
+  pass  model is gpt-6.3-astra
+  pass  effort is medium
+  pass  output limit is the provider default
+  pass  no tools
+  pass  the prompt is sent verbatim as user text
+  pass  the system prompt is included
+  pass  no AGENTS.md in the Codex home
+
+Besides the prompt and the system prompt ('You are a helpful assistant.'), the harness added:
+
+Limits of the dry run:
+  - The dry run uses the same Codex home as a live run, with a fake API key and a local stand-in for the API. Global instructions (AGENTS.md) in that home block the call.
+  - The capture shows what Codex sent in a separate session. It cannot show provider-side changes or the effective output limit. Codex leaves max_output_tokens to the provider.
+
+REPLY, EXACTLY AS RECEIVED
+--- b.py ---
+from statistics import median
+
+
+def standard_deviation(entries, ddof):
+    ...
+
+
+def weighted_average(entries, weights):
+    ...
+
+
+def median_value(entries):
+    return median(entry["value"] for entry in entries)
+
+The full record, with the prompt and the harness's own output, is in sig_metrics_median.json.

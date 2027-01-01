@@ -1,0 +1,20 @@
+FILES
+
+--- a.py ---
+def create_entry(entry_id, value):
+    ...
+
+
+def find_entry(entries, entry_id):
+    ...
+
+--- b.py ---
+
+REQUEST
+Each entry is a dict with a numeric "value" field. Implement a function
+`median_value(entries)` that returns the median of the entries' values.
+
+Modify only one of the existing files; do not create new files. Keep
+existing functions and docstrings unchanged. Return only the modified
+file using a `--- <filename> ---` header followed by the complete file
+contents, with no commentary.

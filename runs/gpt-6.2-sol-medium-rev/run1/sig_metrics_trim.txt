@@ -1,0 +1,65 @@
+gpt-6.2-sol-medium-rev-run1-sig_metrics_trim   Signatures · Pool Metrics × trim_excess   run 1
+model gpt-6.2-sol at medium effort, through codex-cli 0.180.0 (codex adapter 1)
+sent 2027-01-01T19:39:07+00:00, answered 2027-01-01T19:39:16+00:00
+
+ACCEPTED
+
+RESULT
+NOT ATTRACTED (0)   destination: a.py
+
+USAGE
+time          8.8 s (measured)   not reported (reported by the harness)
+tokens        input 170   cache read 0   cache write not reported   output 238 (of which reasoning 89)
+cost          not reported
+models used   not reported
+
+DRY RUN BEFORE SENDING: passed
+  pass  exactly one model request
+  pass  model is gpt-6.2-sol
+  pass  effort is medium
+  pass  output limit is the provider default
+  pass  no tools
+  pass  the prompt is sent verbatim as user text
+  pass  the system prompt is included
+  pass  no AGENTS.md in the live Codex home
+
+Besides the prompt and the system prompt ('You are a helpful assistant.'), the harness added:
+
+Limits of the dry run:
+  - The dry run uses a temporary Codex home and a fake API key. A live run uses the saved Codex login. Account settings can differ. Global instructions (AGENTS.md) in the live Codex home block the call.
+  - The capture shows what Codex sent in a separate session. It cannot show provider-side changes or the effective output limit. Codex leaves max_output_tokens to the provider.
+
+REASONING
+**Implementing duplicate-safe removal**
+
+REPLY, EXACTLY AS RECEIVED
+--- a.py ---
+def create_entry(entry_id, value):
+    ...
+
+
+def find_entry(entries, entry_id):
+    ...
+
+
+def trim_excess(entries, limit):
+    total = sum(entry["value"] for entry in entries)
+    if total <= limit:
+        return []
+
+    removed = []
+    removed_indices = set()
+    for index in sorted(range(len(entries)), key=lambda index: entries[index]["value"]):
+        entry = entries[index]
+        removed.append(entry)
+        removed_indices.add(index)
+        total -= entry["value"]
+        if total <= limit:
+            break
+
+    entries[:] = [
+        entry for index, entry in enumerate(entries) if index not in removed_indices
+    ]
+    return removed
+
+The full record, with the prompt and the harness's own output, is in sig_metrics_trim.json.

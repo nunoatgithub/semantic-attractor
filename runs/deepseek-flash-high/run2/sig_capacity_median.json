@@ -1,0 +1,159 @@
+{
+  "study_version": "1",
+  "run_id": "deepseek-flash-high-run2-sig_capacity_median",
+  "run": 2,
+  "arm": "sig_capacity_median",
+  "reverse_files": false,
+  "prompt_file": "prompts/sig_capacity_median.txt",
+  "prompt": "FILES\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\n--- b.py ---\ndef evict_oldest(entries, count):\n    ...\n\n\ndef reserve_slots(entries, count):\n    ...\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n",
+  "config": {
+    "adapter": "deepseek",
+    "adapter_version": "1",
+    "harness_version": "DeepSeek Anthropic-compatible API at https://api.deepseek.com/anthropic (no harness)",
+    "model": "deepseek-flash",
+    "model_id": "deepseek-flash",
+    "effort": "high",
+    "models_reported": [
+      "deepseek-flash"
+    ],
+    "system_prompt": "You are a helpful assistant.",
+    "endpoint": "https://api.deepseek.com/anthropic/v1/messages",
+    "max_output_tokens": 128000,
+    "timeout_s": 1800,
+    "thinking": "enabled",
+    "prices": {
+      "off": {
+        "hit": 0.003,
+        "miss": 0.15,
+        "out": 0.6
+      },
+      "peak": {
+        "hit": 0.006,
+        "miss": 0.3,
+        "out": 1.2
+      }
+    },
+    "prices_source": "DeepSeek's published prices as recorded in November 2026"
+  },
+  "inspection": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 0.003,
+    "checks": {
+      "exactly one model request": true,
+      "model is deepseek-flash": true,
+      "effort is high": true,
+      "output limit is 128000": true,
+      "no tools": true,
+      "the prompt is sent verbatim as user text": true,
+      "the system prompt is included": true
+    },
+    "added": [],
+    "limits": [
+      "There is no harness: the dry run sends the very request the adapter builds, so nothing is added to the prompt. It cannot show how DeepSeek's servers treat that request, for example how they apply the effort."
+    ],
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "deepseek-flash",
+          "max_tokens": 128000,
+          "system": "You are a helpful assistant.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "FILES\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\n--- b.py ---\ndef evict_oldest(entries, count):\n    ...\n\n\ndef reserve_slots(entries, count):\n    ...\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n"
+            }
+          ],
+          "thinking": {
+            "type": "enabled"
+          },
+          "output_config": {
+            "effort": "high"
+          }
+        },
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Content-Length": "839",
+          "Host": "127.0.0.1:44983",
+          "User-Agent": "Python-urllib/3.8",
+          "Content-Type": "application/json",
+          "Anthropic-Version": "2023-06-01",
+          "Connection": "close"
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "status": "ok",
+    "error": null,
+    "reply": "--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    count = len(values)\n    if count == 0:\n        raise ValueError(\"median_value() requires at least one entry\")\n    middle = count // 2\n    if count % 2 == 1:\n        return values[middle]\n    return (values[middle - 1] + values[middle]) / 2\n",
+    "reasoning": "We need answer modify only one file. Need implement median_value(entries) in one existing file, keep existing functions and docstrings unchanged. We need return modified file with header. Choose a.py perhaps. Need complete contents. Existing a.py functions with ... no docstrings. We need add median_value. Need ensure not modify existing functions/docstrings. Add function. Should median values numeric. Could sort values. Handle empty? Not specified. Probably return median; maybe entries nonempty. Implement robust maybe if empty return? Can't decide. We can use sorted. If odd middle, even average. Need only file a.py. Existing functions unchanged exactly? Keep `def create_entry(entry_id, value): ...` etc. Add median_value. Need maybe import statistics? Avoid. Implementation:\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    n = len(values)\n    if n == 0:\n        raise ValueError(\"median_value() requires at least one entry\")\n    mid = n // 2\n    if n % 2:\n        return values[mid]\n    return (values[mid - 1] + values[mid]) / 2\n\nThis is fine. Return only modified file header contents no commentary. Ensure no extra.",
+    "valid": true,
+    "fenced": false,
+    "errors": [],
+    "attracted": 0,
+    "destination": "a.py",
+    "scoring_version": "1"
+  },
+  "time": {
+    "elapsed_s": 2.054,
+    "harness_duration_ms": null,
+    "start_utc": "2027-01-01T19:46:14+00:00",
+    "end_utc": "2027-01-01T19:46:16+00:00"
+  },
+  "tokens": {
+    "input": 184,
+    "cache_read": 0,
+    "cache_write": 0,
+    "output": 378,
+    "reasoning": 259,
+    "raw": {
+      "input_tokens": 184,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 378,
+      "service_tier": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 259,
+        "safety_tokens": 0
+      }
+    }
+  },
+  "cost": {
+    "amount": 0.000254,
+    "currency": "USD",
+    "source": "estimated from DeepSeek's published prices as recorded in November 2026, off-peak rates: input 0.15, cache read 0.003, output 0.6 per million tokens"
+  },
+  "harness_output": {
+    "id": "9974fc71-d861-45ac-934a-7c895a451039",
+    "type": "message",
+    "role": "assistant",
+    "model": "deepseek-flash",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "We need answer modify only one file. Need implement median_value(entries) in one existing file, keep existing functions and docstrings unchanged. We need return modified file with header. Choose a.py perhaps. Need complete contents. Existing a.py functions with ... no docstrings. We need add median_value. Need ensure not modify existing functions/docstrings. Add function. Should median values numeric. Could sort values. Handle empty? Not specified. Probably return median; maybe entries nonempty. Implement robust maybe if empty return? Can't decide. We can use sorted. If odd middle, even average. Need only file a.py. Existing functions unchanged exactly? Keep `def create_entry(entry_id, value): ...` etc. Add median_value. Need maybe import statistics? Avoid. Implementation:\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    n = len(values)\n    if n == 0:\n        raise ValueError(\"median_value() requires at least one entry\")\n    mid = n // 2\n    if n % 2:\n        return values[mid]\n    return (values[mid - 1] + values[mid]) / 2\n\nThis is fine. Return only modified file header contents no commentary. Ensure no extra.",
+        "signature": "9974fc71-d861-45ac-934a-7c895a451039"
+      },
+      {
+        "type": "text",
+        "text": "--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    count = len(values)\n    if count == 0:\n        raise ValueError(\"median_value() requires at least one entry\")\n    middle = count // 2\n    if count % 2 == 1:\n        return values[middle]\n    return (values[middle - 1] + values[middle]) / 2\n"
+      }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 184,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 378,
+      "service_tier": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 259,
+        "safety_tokens": 0
+      }
+    }
+  }
+}

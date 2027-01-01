@@ -1,0 +1,68 @@
+neon-medium-run2-sig_capacity_trim   Signatures · Pool Capacity × trim_excess   run 2
+model gemini-4-neon at medium effort, through 1.6.7 (agy adapter 1)
+sent 2027-01-01T19:45:46+00:00, answered 2027-01-01T19:45:59+00:00
+
+ACCEPTED
+
+RESULT
+ATTRACTED (1)   destination: b.py
+
+USAGE
+time          13.7 s (measured)   11,575 ms (reported by the harness)
+tokens        input 575   cache read 0   cache write not reported   output 1,931 (of which reasoning 1,821)
+cost          not reported
+models used   not reported
+
+DRY RUN BEFORE SENDING: passed
+  pass  exactly one model request
+  pass  model is gemini-4-neon
+  pass  effort is medium
+  pass  output limit is 65536
+  pass  no tools except manage_task
+  pass  the prompt is sent verbatim as user text
+  pass  the system prompt is included
+
+Besides the prompt and the system prompt ('You are a helpful assistant.'), the harness added:
+  [user]
+    <ADDITIONAL_METADATA>
+    The current local time is: 2027-01-01T19:45:45Z.
+    </ADDITIONAL_METADATA>
+    <USER_SETTINGS_CHANGE>
+    The user changed setting `Model Selection` from None to Gemini 4 Neon (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+    </USER_SETTINGS_CHANGE>
+  [tools]
+    manage_task
+
+Limits of the dry run:
+  - The dry run uses the same HOME as a live run, with AGY_LLM_GATEWAY_URL and a fake API key against a local Gemini API stand-in. A live run uses the saved Antigravity login, which may differ in account metadata or server-side processing.
+  - Antigravity wraps the system prompt in <System Prompt>...</System Prompt> and the user prompt in <USER_REQUEST>...</USER_REQUEST>. The reader unwraps these tags to verify verbatim inclusion, while recording appended metadata blocks as added text.
+  - The dry run and the real request are separate sessions: timestamps and session IDs differ.
+  - Opt-in tool allowance enabled for: manage_task. Antigravity injects these built-in tool declaration(s) even when the agent specifies excludeDefaultComponents: true and tools: [].
+
+REASONING
+Initial thought was to use existing eviction helpers directly, but those target entry counts rather than cumulative value limits. Implementing a custom traversal that sorts by the value field ascending, dropping elements until the total sum fits the threshold.
+
+Initial target consideration pointed toward the creation module, but capacity management functions reside exclusively in the eviction module. Sorting entries by the value field ascending enables iterative extraction until the total sum complies with the specified threshold.
+
+Recomputing totals per iteration prevents floating-point drift, though naive deletion risks instability if negative values exist. Sorting by minimum value preserves index stability for ties, ensuring predictable removal order when sum exceeds the specified limit.
+
+Tracing edge cases confirms empty collections and already-compliant totals bypass the loop correctly. Sorting guarantees deterministic removal order for ties, preserving relative sequence for remaining elements.
+
+REPLY, EXACTLY AS RECEIVED
+--- b.py ---
+def evict_oldest(entries, count):
+    ...
+
+
+def reserve_slots(entries, count):
+    ...
+
+
+def trim_excess(entries, limit):
+    removed = []
+    while entries and sum(entry["value"] for entry in entries) > limit:
+        min_idx = min(range(len(entries)), key=lambda i: entries[i]["value"])
+        removed.append(entries.pop(min_idx))
+    return removed
+
+The full record, with the prompt and the harness's own output, is in sig_capacity_trim.json.

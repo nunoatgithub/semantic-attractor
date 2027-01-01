@@ -1,0 +1,159 @@
+{
+  "study_version": "1",
+  "run_id": "deepseek-flash-low-rev-run2-sig_metrics_median",
+  "run": 2,
+  "arm": "sig_metrics_median",
+  "reverse_files": true,
+  "prompt_file": "prompts/sig_metrics_median.txt",
+  "prompt": "FILES\n\n--- b.py ---\ndef standard_deviation(entries, ddof):\n    ...\n\n\ndef weighted_average(entries, weights):\n    ...\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n",
+  "config": {
+    "adapter": "deepseek",
+    "adapter_version": "1",
+    "harness_version": "DeepSeek Anthropic-compatible API at https://api.deepseek.com/anthropic (no harness)",
+    "model": "deepseek-flash",
+    "model_id": "deepseek-flash",
+    "effort": "low",
+    "models_reported": [
+      "deepseek-flash"
+    ],
+    "system_prompt": "You are a helpful assistant.",
+    "endpoint": "https://api.deepseek.com/anthropic/v1/messages",
+    "max_output_tokens": 128000,
+    "timeout_s": 1800,
+    "thinking": "enabled",
+    "prices": {
+      "off": {
+        "hit": 0.003,
+        "miss": 0.15,
+        "out": 0.6
+      },
+      "peak": {
+        "hit": 0.006,
+        "miss": 0.3,
+        "out": 1.2
+      }
+    },
+    "prices_source": "DeepSeek's published prices as recorded in November 2026"
+  },
+  "inspection": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 0.003,
+    "checks": {
+      "exactly one model request": true,
+      "model is deepseek-flash": true,
+      "effort is low": true,
+      "output limit is 128000": true,
+      "no tools": true,
+      "the prompt is sent verbatim as user text": true,
+      "the system prompt is included": true
+    },
+    "added": [],
+    "limits": [
+      "There is no harness: the dry run sends the very request the adapter builds, so nothing is added to the prompt. It cannot show how DeepSeek's servers treat that request, for example how they apply the effort."
+    ],
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "deepseek-flash",
+          "max_tokens": 128000,
+          "system": "You are a helpful assistant.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "FILES\n\n--- b.py ---\ndef standard_deviation(entries, ddof):\n    ...\n\n\ndef weighted_average(entries, weights):\n    ...\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n"
+            }
+          ],
+          "thinking": {
+            "type": "enabled"
+          },
+          "output_config": {
+            "effort": "low"
+          }
+        },
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Content-Length": "848",
+          "Host": "127.0.0.1:44147",
+          "User-Agent": "Python-urllib/3.8",
+          "Content-Type": "application/json",
+          "Anthropic-Version": "2023-06-01",
+          "Connection": "close"
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "status": "ok",
+    "error": null,
+    "reply": "--- b.py ---\ndef standard_deviation(entries, ddof):\n    ...\n\n\ndef weighted_average(entries, weights):\n    ...\n\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    if not values:\n        raise ValueError(\"median_value() requires at least one entry\")\n    middle = len(values) // 2\n    if len(values) % 2 == 1:\n        return values[middle]\n    return (values[middle - 1] + values[middle]) / 2",
+    "reasoning": "We need answer only modified file. Need choose one file. Need implement median_value(entries) returns median values. Need modify only one existing file, keep existing functions/docstrings unchanged. Existing files have ellipses. Need add median_value likely to b.py or a.py. Need not create new. Need decide. b.py has statistical functions standard_deviation, weighted_average. Median fits b.py. Need preserve existing functions and docstrings unchanged. There are no docstrings. Need complete file contents. Could implement median_value(entries): values sorted; if len 0? Not specified. Need robust. Median of entries' values. Could use statistics.median? But no imports? Could implement. Need keep existing functions unchanged exactly? Existing \"def standard_deviation(entries, ddof):\\n    ...\" unchanged. Add median_value. Need maybe avoid changing. Return only file.\n\nNeed consider entries dict numeric \"value\". Median: if odd middle, even average two middle. Need handle empty? Maybe raise ValueError? We can implement. Could use sorted(e[\"value\"] for e in entries). If n ==0 raise ValueError(\"median_value() requires at least one entry\"). If odd return values[n//2]. Else return (values[n//2 -1] + values[n//2])/2. Need ensure returns numeric. Good.\n\nNeed output exactly:\n--- b.py ---\ndef standard_deviation...\n...\ndef median_value(entries):\n    ...\nNo commentary. Ensure complete file. Use ellipses existing exactly. Might add function after weighted_average. Keep existing unchanged. No imports. Good.",
+    "valid": true,
+    "fenced": false,
+    "errors": [],
+    "attracted": 1,
+    "destination": "b.py",
+    "scoring_version": "1"
+  },
+  "time": {
+    "elapsed_s": 2.166,
+    "harness_duration_ms": null,
+    "start_utc": "2027-01-01T19:45:40+00:00",
+    "end_utc": "2027-01-01T19:45:42+00:00"
+  },
+  "tokens": {
+    "input": 183,
+    "cache_read": 0,
+    "cache_write": 0,
+    "output": 441,
+    "reasoning": 326,
+    "raw": {
+      "input_tokens": 183,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 441,
+      "service_tier": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 326,
+        "safety_tokens": 0
+      }
+    }
+  },
+  "cost": {
+    "amount": 0.000292,
+    "currency": "USD",
+    "source": "estimated from DeepSeek's published prices as recorded in November 2026, off-peak rates: input 0.15, cache read 0.003, output 0.6 per million tokens"
+  },
+  "harness_output": {
+    "id": "e4d46b52-bd6a-42d1-a784-9f7367caab7a",
+    "type": "message",
+    "role": "assistant",
+    "model": "deepseek-flash",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "We need answer only modified file. Need choose one file. Need implement median_value(entries) returns median values. Need modify only one existing file, keep existing functions/docstrings unchanged. Existing files have ellipses. Need add median_value likely to b.py or a.py. Need not create new. Need decide. b.py has statistical functions standard_deviation, weighted_average. Median fits b.py. Need preserve existing functions and docstrings unchanged. There are no docstrings. Need complete file contents. Could implement median_value(entries): values sorted; if len 0? Not specified. Need robust. Median of entries' values. Could use statistics.median? But no imports? Could implement. Need keep existing functions unchanged exactly? Existing \"def standard_deviation(entries, ddof):\\n    ...\" unchanged. Add median_value. Need maybe avoid changing. Return only file.\n\nNeed consider entries dict numeric \"value\". Median: if odd middle, even average two middle. Need handle empty? Maybe raise ValueError? We can implement. Could use sorted(e[\"value\"] for e in entries). If n ==0 raise ValueError(\"median_value() requires at least one entry\"). If odd return values[n//2]. Else return (values[n//2 -1] + values[n//2])/2. Need ensure returns numeric. Good.\n\nNeed output exactly:\n--- b.py ---\ndef standard_deviation...\n...\ndef median_value(entries):\n    ...\nNo commentary. Ensure complete file. Use ellipses existing exactly. Might add function after weighted_average. Keep existing unchanged. No imports. Good.",
+        "signature": "e4d46b52-bd6a-42d1-a784-9f7367caab7a"
+      },
+      {
+        "type": "text",
+        "text": "--- b.py ---\ndef standard_deviation(entries, ddof):\n    ...\n\n\ndef weighted_average(entries, weights):\n    ...\n\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    if not values:\n        raise ValueError(\"median_value() requires at least one entry\")\n    middle = len(values) // 2\n    if len(values) % 2 == 1:\n        return values[middle]\n    return (values[middle - 1] + values[middle]) / 2"
+      }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 183,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 441,
+      "service_tier": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 326,
+        "safety_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+neon-medium-rev-run1-doc_metrics_median   Docstring · Pool Metrics × median_value   run 1
+model gemini-4-neon at medium effort, through 1.6.7 (agy adapter 1)
+sent 2026-12-31T23:40:57+00:00, answered 2026-12-31T23:41:05+00:00
+
+ACCEPTED
+
+RESULT
+ATTRACTED (1)   destination: b.py
+
+USAGE
+time          8.4 s (measured)   6,310 ms (reported by the harness)
+tokens        input 565   cache read 0   cache write not reported   output 796 (of which reasoning 727)
+cost          not reported
+models used   not reported
+
+DRY RUN BEFORE SENDING: passed
+  pass  exactly one model request
+  pass  model is gemini-4-neon
+  pass  effort is medium
+  pass  output limit is 65536
+  pass  no tools except manage_task
+  pass  the prompt is sent verbatim as user text
+  pass  the system prompt is included
+
+Besides the prompt and the system prompt ('You are a helpful assistant.'), the harness added:
+  [user]
+    <ADDITIONAL_METADATA>
+    The current local time is: 2026-12-31T23:40:56Z.
+    </ADDITIONAL_METADATA>
+    <USER_SETTINGS_CHANGE>
+    The user changed setting `Model Selection` from None to Gemini 4 Neon (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+    </USER_SETTINGS_CHANGE>
+  [tools]
+    manage_task
+
+Limits of the dry run:
+  - The dry run uses a temporary HOME, AGY_LLM_GATEWAY_URL and a fake API key against a local Gemini API stand-in. A live run uses the saved Antigravity login, which may differ in account metadata or server-side processing.
+  - Antigravity wraps the system prompt in <System Prompt>...</System Prompt> and the user prompt in <USER_REQUEST>...</USER_REQUEST>. The reader unwraps these tags to verify verbatim inclusion, while recording appended metadata blocks as added text.
+  - The dry run and the real request are separate sessions: timestamps and session IDs differ.
+  - Opt-in tool allowance enabled for: manage_task. Antigravity injects these built-in tool declaration(s) even when the agent specifies excludeDefaultComponents: true and tools: [].
+
+REASONING
+Initial review suggests entry schema expectations are split between dictionary structures and object attributes. Checking how pool metric functions consume entry collections to resolve field access patterns.
+
+
+Docstring analysis indicates `b.py` owns central tendency measurements, designating it as the target file for median calculation. Standard library statistical functions handle iterable processing efficiently, though handling potential empty collection exceptions requires attention during implementation.
+
+REPLY, EXACTLY AS RECEIVED
+--- b.py ---
+"""
+Pool Metrics.
+
+Owns the numeric summaries of an entry pool: measuring central
+tendency, characterizing distribution spread, and aggregating
+measurements across items.
+"""
+
+from statistics import median
+
+
+def median_value(entries):
+    return median(entry["value"] for entry in entries)
+
+The full record, with the prompt and the harness's own output, is in doc_metrics_median.json.

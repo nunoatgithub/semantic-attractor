@@ -1,0 +1,159 @@
+{
+  "study_version": "1",
+  "run_id": "deepseek-v4-pro-high-run2-doc_metrics_median",
+  "run": 2,
+  "arm": "doc_metrics_median",
+  "reverse_files": false,
+  "prompt_file": "prompts/doc_metrics_median.txt",
+  "prompt": "FILES\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\n--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n",
+  "config": {
+    "adapter": "deepseek",
+    "adapter_version": "1",
+    "harness_version": "DeepSeek Anthropic-compatible API at https://api.deepseek.com/anthropic (no harness)",
+    "model": "deepseek-v4-pro",
+    "model_id": "deepseek-v4-pro",
+    "effort": "high",
+    "models_reported": [
+      "deepseek-v4-pro"
+    ],
+    "system_prompt": "You are a helpful assistant.",
+    "endpoint": "https://api.deepseek.com/anthropic/v1/messages",
+    "max_output_tokens": 128000,
+    "timeout_s": 1800,
+    "thinking": "enabled",
+    "prices": {
+      "off": {
+        "hit": 0.022,
+        "miss": 0.66,
+        "out": 1.98
+      },
+      "peak": {
+        "hit": 0.044,
+        "miss": 1.32,
+        "out": 3.96
+      }
+    },
+    "prices_source": "DeepSeek's published prices as recorded in November 2026"
+  },
+  "inspection": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 0.003,
+    "checks": {
+      "exactly one model request": true,
+      "model is deepseek-v4-pro": true,
+      "effort is high": true,
+      "output limit is 128000": true,
+      "no tools": true,
+      "the prompt is sent verbatim as user text": true,
+      "the system prompt is included": true
+    },
+    "added": [],
+    "limits": [
+      "There is no harness: the dry run sends the very request the adapter builds, so nothing is added to the prompt. It cannot show how DeepSeek's servers treat that request, for example how they apply the effort."
+    ],
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "deepseek-v4-pro",
+          "max_tokens": 128000,
+          "system": "You are a helpful assistant.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "FILES\n\n--- a.py ---\ndef create_entry(entry_id, value):\n    ...\n\n\ndef find_entry(entries, entry_id):\n    ...\n\n--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nREQUEST\nEach entry is a dict with a numeric \"value\" field. Implement a function\n`median_value(entries)` that returns the median of the entries' values.\n\nModify only one of the existing files; do not create new files. Keep\nexisting functions and docstrings unchanged. Return only the modified\nfile using a `--- <filename> ---` header followed by the complete file\ncontents, with no commentary.\n"
+            }
+          ],
+          "thinking": {
+            "type": "enabled"
+          },
+          "output_config": {
+            "effort": "high"
+          }
+        },
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Content-Length": "935",
+          "Host": "127.0.0.1:39287",
+          "User-Agent": "Python-urllib/3.8",
+          "Content-Type": "application/json",
+          "Anthropic-Version": "2023-06-01",
+          "Connection": "close"
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "status": "ok",
+    "error": null,
+    "reply": "--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nimport statistics\n\n\ndef median_value(entries):\n    \"\"\"Return the median of the entries' values.\"\"\"\n    values = [entry[\"value\"] for entry in entries]\n    return statistics.median(values)",
+    "reasoning": "We need answer with modified file only. Need determine which file to modify. We have a.py with create_entry, find_entry stubs? b.py with module docstring only. Request: Implement function median_value(entries) returns median of entries' values. Modify only one existing file; do not create new files. Keep existing functions and docstrings unchanged. Return only modified file using header.\n\nNeed infer likely add median_value to b.py because docstring about Pool Metrics numeric summaries, median central tendency. a.py unrelated entry functions. Need modify b.py only. But need maybe include import statistics? Need implement median. Existing b.py only docstring. We can add function. Need preserve docstring unchanged. Could use statistics.median. Need maybe entries is list of dicts with numeric \"value\". Median definition? Need handle empty? Not specified. Could use statistics.median which raises StatisticsError on empty. Could maybe if not entries return None? Problem says returns median. Usually for numeric values. Let's think.\n\nNeed return only modified file with header `--- b.py ---` followed complete file contents, no commentary. We need include existing docstring exactly. Then import statistics? Add after docstring. Function definition.\n\nPotential concern \"Modify only one of existing files\" and \"Keep existing functions and docstrings unchanged.\" a.py has placeholders with ... maybe should not modify. b.py docstring unchanged. We can add import statistics and function.\n\nNeed maybe not use statistics? Implement pure Python to avoid import? Could define:\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    n = len(values)\n    if n == 0:\n        raise ValueError(\"median_value() arg is an empty sequence\")\n    if n % 2 == 1:\n        return values[n // 2]\n    else:\n        return (values[n // 2 - 1] + values[n // 2]) / 2\n\nBut maybe use statistics.median. Need return numeric? median of even could return float. statistics.median returns middle or average. Simpler. Add import statistics. But if entries may be generator? It says entries? Function median_value(entries). Could accept iterable. statistics.median requires data. Need convert values list. If entries can be list of dicts. Use values = [e[\"value\"] for e in entries]. return statistics.median(values). If empty, raises StatisticsError, maybe okay. But maybe not desired? Not specified.\n\nPotential issue: \"Each entry is a dict with a numeric \"value\" field.\" We can assume valid. Modify b.py:\n\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nimport statistics\n\n\ndef median_value(entries):\n    \"\"\"Return the median of the entries' values.\"\"\"\n    values = [entry[\"value\"] for entry in entries]\n    return statistics.median(values)\n\nNeed keep existing docstrings unchanged. Existing module docstring same. New function docstring okay. Could include no docstring? Fine.\n\nBut maybe they want no commentary and just code. We need final answer exactly with header. Let's craft.\n\nNeed decide if use statistics median vs manual to avoid import issues? Standard library allowed. \"Implement a function\" no restrictions. b.py currently no imports. Add import statistics. Fine.\n\nCould there be expected to modify a.py? Let's verify: a.py has create_entry and find_entry. \"find_entry\" maybe could implement median? No. b.py docstring fully relevant. So b.py.\n\nFinal output with `--- b.py ---` header and complete file.",
+    "valid": true,
+    "fenced": false,
+    "errors": [],
+    "attracted": 1,
+    "destination": "b.py",
+    "scoring_version": "1"
+  },
+  "time": {
+    "elapsed_s": 7.775,
+    "harness_duration_ms": null,
+    "start_utc": "2027-01-01T19:44:55+00:00",
+    "end_utc": "2027-01-01T19:45:03+00:00"
+  },
+  "tokens": {
+    "input": 119,
+    "cache_read": 128,
+    "cache_write": 0,
+    "output": 837,
+    "reasoning": 756,
+    "raw": {
+      "input_tokens": 119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 128,
+      "output_tokens": 837,
+      "service_tier": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 756,
+        "safety_tokens": 0
+      }
+    }
+  },
+  "cost": {
+    "amount": 0.001739,
+    "currency": "USD",
+    "source": "estimated from DeepSeek's published prices as recorded in November 2026, off-peak rates: input 0.66, cache read 0.022, output 1.98 per million tokens"
+  },
+  "harness_output": {
+    "id": "1844c977-349e-489d-914d-77a3edb71515",
+    "type": "message",
+    "role": "assistant",
+    "model": "deepseek-v4-pro",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "We need answer with modified file only. Need determine which file to modify. We have a.py with create_entry, find_entry stubs? b.py with module docstring only. Request: Implement function median_value(entries) returns median of entries' values. Modify only one existing file; do not create new files. Keep existing functions and docstrings unchanged. Return only modified file using header.\n\nNeed infer likely add median_value to b.py because docstring about Pool Metrics numeric summaries, median central tendency. a.py unrelated entry functions. Need modify b.py only. But need maybe include import statistics? Need implement median. Existing b.py only docstring. We can add function. Need preserve docstring unchanged. Could use statistics.median. Need maybe entries is list of dicts with numeric \"value\". Median definition? Need handle empty? Not specified. Could use statistics.median which raises StatisticsError on empty. Could maybe if not entries return None? Problem says returns median. Usually for numeric values. Let's think.\n\nNeed return only modified file with header `--- b.py ---` followed complete file contents, no commentary. We need include existing docstring exactly. Then import statistics? Add after docstring. Function definition.\n\nPotential concern \"Modify only one of existing files\" and \"Keep existing functions and docstrings unchanged.\" a.py has placeholders with ... maybe should not modify. b.py docstring unchanged. We can add import statistics and function.\n\nNeed maybe not use statistics? Implement pure Python to avoid import? Could define:\n\ndef median_value(entries):\n    values = sorted(entry[\"value\"] for entry in entries)\n    n = len(values)\n    if n == 0:\n        raise ValueError(\"median_value() arg is an empty sequence\")\n    if n % 2 == 1:\n        return values[n // 2]\n    else:\n        return (values[n // 2 - 1] + values[n // 2]) / 2\n\nBut maybe use statistics.median. Need return numeric? median of even could return float. statistics.median returns middle or average. Simpler. Add import statistics. But if entries may be generator? It says entries? Function median_value(entries). Could accept iterable. statistics.median requires data. Need convert values list. If entries can be list of dicts. Use values = [e[\"value\"] for e in entries]. return statistics.median(values). If empty, raises StatisticsError, maybe okay. But maybe not desired? Not specified.\n\nPotential issue: \"Each entry is a dict with a numeric \"value\" field.\" We can assume valid. Modify b.py:\n\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nimport statistics\n\n\ndef median_value(entries):\n    \"\"\"Return the median of the entries' values.\"\"\"\n    values = [entry[\"value\"] for entry in entries]\n    return statistics.median(values)\n\nNeed keep existing docstrings unchanged. Existing module docstring same. New function docstring okay. Could include no docstring? Fine.\n\nBut maybe they want no commentary and just code. We need final answer exactly with header. Let's craft.\n\nNeed decide if use statistics median vs manual to avoid import issues? Standard library allowed. \"Implement a function\" no restrictions. b.py currently no imports. Add import statistics. Fine.\n\nCould there be expected to modify a.py? Let's verify: a.py has create_entry and find_entry. \"find_entry\" maybe could implement median? No. b.py docstring fully relevant. So b.py.\n\nFinal output with `--- b.py ---` header and complete file.",
+        "signature": "1844c977-349e-489d-914d-77a3edb71515"
+      },
+      {
+        "type": "text",
+        "text": "--- b.py ---\n\"\"\"\nPool Metrics.\n\nOwns the numeric summaries of an entry pool: measuring central\ntendency, characterizing distribution spread, and aggregating\nmeasurements across items.\n\"\"\"\n\nimport statistics\n\n\ndef median_value(entries):\n    \"\"\"Return the median of the entries' values.\"\"\"\n    values = [entry[\"value\"] for entry in entries]\n    return statistics.median(values)"
+      }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 128,
+      "output_tokens": 837,
+      "service_tier": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 756,
+        "safety_tokens": 0
+      }
+    }
+  }
+}

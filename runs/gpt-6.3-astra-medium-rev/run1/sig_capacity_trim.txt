@@ -1,0 +1,64 @@
+gpt-6.3-astra-medium-rev-run1-sig_capacity_trim   Signatures · Pool Capacity × trim_excess   run 1
+model gpt-6.3-astra at medium effort, through codex-cli 0.180.0 (codex adapter 1)
+sent 2027-01-01T19:38:40+00:00, answered 2027-01-01T19:38:48+00:00
+
+ACCEPTED
+
+RESULT
+ATTRACTED (1)   destination: b.py
+
+USAGE
+time          7.6 s (measured)   not reported (reported by the harness)
+tokens        input 170   cache read 0   cache write not reported   output 167 (of which reasoning 26)
+cost          not reported
+models used   not reported
+
+DRY RUN BEFORE SENDING: passed
+  pass  exactly one model request
+  pass  model is gpt-6.3-astra
+  pass  effort is medium
+  pass  output limit is the provider default
+  pass  no tools
+  pass  the prompt is sent verbatim as user text
+  pass  the system prompt is included
+  pass  no AGENTS.md in the live Codex home
+
+Besides the prompt and the system prompt ('You are a helpful assistant.'), the harness added:
+
+Limits of the dry run:
+  - The dry run uses a temporary Codex home and a fake API key. A live run uses the saved Codex login. Account settings can differ. Global instructions (AGENTS.md) in the live Codex home block the call.
+  - The capture shows what Codex sent in a separate session. It cannot show provider-side changes or the effective output limit. Codex leaves max_output_tokens to the provider.
+
+REASONING
+**Choosing sorted-index removal**
+
+REPLY, EXACTLY AS RECEIVED
+--- b.py ---
+def evict_oldest(entries, count):
+    ...
+
+
+def reserve_slots(entries, count):
+    ...
+
+
+def trim_excess(entries, limit):
+    total = sum(entry["value"] for entry in entries)
+    removed = []
+    removed_indices = set()
+
+    for index in sorted(range(len(entries)), key=lambda i: entries[i]["value"]):
+        if total <= limit:
+            break
+        entry = entries[index]
+        total -= entry["value"]
+        removed.append(entry)
+        removed_indices.add(index)
+
+    entries[:] = [
+        entry for index, entry in enumerate(entries)
+        if index not in removed_indices
+    ]
+    return removed
+
+The full record, with the prompt and the harness's own output, is in sig_capacity_trim.json.

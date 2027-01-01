@@ -1,0 +1,90 @@
+opus56-medium-rev-run2-doc_capacity_trim   Docstring · Pool Capacity × trim_excess   run 2
+model claude-opus-5-6 at medium effort, through 2.1.358 (Claude Code) (claude adapter 3)
+sent 2027-01-01T19:46:27+00:00, answered 2027-01-01T19:46:34+00:00
+
+ACCEPTED
+
+RESULT
+ATTRACTED (1)   destination: b.py
+
+USAGE
+time          7.3 s (measured)   6,529 ms (reported by the harness)
+tokens        input 2   cache read 0   cache write 893   output 683 (of which reasoning 310)
+cost          $0.0208 USD, reported by the harness
+models used   claude-opus-5-6
+
+DRY RUN BEFORE SENDING: passed
+  pass  exactly one model request
+  pass  model is claude-opus-5-6
+  pass  effort is medium
+  pass  output limit is 128000
+  pass  no tools
+  pass  the prompt is sent verbatim as user text
+  pass  the system prompt is included
+
+Besides the prompt and the system prompt ('You are a helpful assistant.'), the harness added:
+  [system]
+    x-anthropic-billing-header: cc_version=2.1.358.99d; cc_entrypoint=sdk-cli;
+  [system]
+    You are a Claude agent, built on Anthropic's Claude Agent SDK.
+  [system]
+    # Environment
+    You have been invoked in the following environment: 
+     - Primary working directory: /tmp/work
+     - Is a git repository: false
+     - Platform: linux
+     - Shell: bash
+     - OS Version: Linux 6.6.87.2-microsoft-standard-WSL2
+     - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.
+     - In `curl`, send untrusted values with `--form-string`, not `-F`.
+     - You have no tools that can run commands or read or write files. The only exception is a tool that your instructions describe together with the text to write to call it.
+    
+    You are powered by the model named Opus 5.6. The exact model ID is claude-opus-5-6. Assistant knowledge cutoff is October 2026.
+    
+    Today's date is 2027-01-01.
+
+Limits of the dry run:
+  - The dry run uses a fake API key, so no real credentials are involved. A real run uses the normal Claude Code login, and with it Claude Code also adds a block with the account's email address before the prompt. That block does not appear in the dry run.
+  - The dry run and the real request are separate sessions: the session ID and, across midnight, the date differ.
+
+REPLY, EXACTLY AS RECEIVED
+--- b.py ---
+"""
+Pool Capacity.
+
+Owns the capacity boundaries of an entry pool: deciding when a pool
+is within bounds, enforcing ceilings, and reclaiming space when
+aggregate usage overflows.
+"""
+
+
+def trim_excess(entries, limit):
+    """Remove the smallest-value entries until the total fits in `limit`.
+
+    Modifies the `entries` list in place, preserving the order of the
+    remaining entries. Returns the removed entries, smallest value first.
+    """
+    total = sum(entry["value"] for entry in entries)
+    smallest_first = sorted(
+        range(len(entries)), key=lambda index: entries[index]["value"]
+    )
+
+    removed = []
+    removed_indexes = set()
+    for index in smallest_first:
+        if total <= limit:
+            break
+        entry = entries[index]
+        total -= entry["value"]
+        removed.append(entry)
+        removed_indexes.add(index)
+
+    if removed:
+        entries[:] = [
+            entry
+            for index, entry in enumerate(entries)
+            if index not in removed_indexes
+        ]
+    return removed
+
+The full record, with the prompt and the harness's own output, is in doc_capacity_trim.json.
